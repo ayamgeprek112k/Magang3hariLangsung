@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WA Generator Magang Toko Alfindo</title>
+
+<style>
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    padding:15px;
+    background:#f2f4f7;
+    font-family:Arial,sans-serif;
+}
+
+.container{
+    max-width:520px;
+    margin:auto;
+    background:#fff;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 4px 10px rgba(0,0,0,.1);
+}
+
+h2{
+    margin:0 0 20px;
+    text-align:center;
+}
+
+label{
+    display:block;
+    margin-top:15px;
+    font-weight:bold;
+}
+
+input,
+select,
+textarea,
+button{
+    width:100%;
+    padding:11px;
+    margin-top:5px;
+    border:1px solid #ccc;
+    border-radius:6px;
+    font-size:15px;
+}
+
+textarea{
+    height:420px;
+    resize:none;
+}
+
+.row{
+    display:flex;
+    gap:10px;
+}
+
+.row input{
+    flex:2;
+}
+
+.row select{
+    flex:1;
+}
+
+button{
+    border:none;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.btn-gen{
+    background:#1e90ff;
+    color:#fff;
+    margin-top:20px;
+}
+
+.btn-copy{
+    background:#6c757d;
+    color:#fff;
+    margin-top:8px;
+}
+
+.btn-wa{
+    background:#25D366;
+    color:#fff;
+    margin-top:8px;
+}
+
+.btn-reset{
+    background:#dc3545;
+    color:#fff;
+    margin-top:8px;
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h2>WA Generator<br>Magang / Training</h2>
+
+<label>Nama Pelamar</label>
+<input type="text" id="nama" placeholder="Nama Lengkap">
+
+<label>Nomor WhatsApp</label>
+<input type="text" id="phone" value="62">
+
+<label>Hari 1</label>
+<div class="row">
+    <input type="date" id="tgl1">
+    <select id="shift1">
+        <option>Shift 1</option>
+        <option>Shift 2</option>
+    </select>
+</div>
+
+<label>Hari 2</label>
+<div class="row">
+    <input type="date" id="tgl2">
+    <select id="shift2">
+        <option>Shift 1</option>
+        <option>Shift 2</option>
+    </select>
+</div>
+
+<label>Hari 3</label>
+<div class="row">
+    <input type="date" id="tgl3">
+    <select id="shift3">
+        <option>Shift 1</option>
+        <option>Shift 2</option>
+    </select>
+</div>
+
+<button class="btn-gen" onclick="generate()">⚙️ Generate</button>
+<button class="btn-copy" onclick="copyText()">📋 Copy Teks</button>
+<button class="btn-wa" onclick="sendWA()">📱 Direct WhatsApp</button>
+<button class="btn-reset" onclick="resetForm()">🔄 Reset</button>
+
+<label>Hasil Pesan</label>
+<textarea id="result" readonly></textarea>
+
+</div>
+
+<script>
+
+const hari=[
+"Minggu",
+"Senin",
+"Selasa",
+"Rabu",
+"Kamis",
+"Jumat",
+"Sabtu"
+];
+
+const bulan=[
+"Januari",
+"Februari",
+"Maret",
+"April",
+"Mei",
+"Juni",
+"Juli",
+"Agustus",
+"September",
+"Oktober",
+"November",
+"Desember"
+];
+
+function formatTanggal(tanggal){
+
+    let d=new Date(tanggal);
+
+    return d.getDate()+" "+bulan[d.getMonth()]+" "+d.getFullYear();
+
+}
+
+function namaHari(tanggal){
+
+    let d=new Date(tanggal);
+
+    return hari[d.getDay()];
+
+}
+
+function generate(){
+
+    if(nama.value.trim()==""){
+        alert("Masukkan nama pelamar.");
+        nama.focus();
+        return;
+    }
+
+    if(phone.value.trim()==""){
+        alert("Masukkan nomor WhatsApp.");
+        phone.focus();
+        return;
+    }
+
+    if(tgl1.value=="" || tgl2.value=="" || tgl3.value==""){
+        alert("Tanggal belum lengkap.");
+        return;
+    }
+
+    let text=
+`Selamat Siang *Saudari ${nama.value},*
+
+Terima kasih telah mengikuti proses seleksi di *Toko Alfindo.*
+
+Berdasarkan hasil evaluasi, kami sampaikan bahwa *Saudari ${nama.value} dinyatakan lolos ke tahap magang/training.*
+
+*Jadwal Magang/Training:*
+• ${namaHari(tgl1.value)}, *${formatTanggal(tgl1.value)}* : *${shift1.value}*
+• ${namaHari(tgl2.value)}, *${formatTanggal(tgl2.value)}* : *${shift2.value}*
+• ${namaHari(tgl3.value)}, *${formatTanggal(tgl3.value)}* : *${shift3.value}*
+
+Diharapkan hadir tepat waktu dan berpakaian rapi.
+
+*Keterangan Shift:*
+• Shift 1 : 06.00–14.00 WIB
+• Shift 2 : 13.00–21.00 WIB
+
+*NB:*
+Penentuan jadwal kerja dilakukan secara acak (random). Apabila terdapat perubahan jadwal, akan diinformasikan lebih lanjut.
+
+Terima kasih.
+
+Hormat kami,
+
+*Manajemen Toko Alfindo*`;
+
+    result.value=text;
+
+}
+
+function copyText(){
+
+    if(result.value=="") return;
+
+    navigator.clipboard.writeText(result.value);
+
+    alert("Pesan berhasil disalin.");
+
+}
+
+function sendWA(){
+
+    if(result.value==""){
+        generate();
+    }
+
+    if(result.value=="") return;
+
+    let nomor=phone.value.replace(/\D/g,"");
+
+    window.open(
+        "https://wa.me/"+nomor+"?text="+encodeURIComponent(result.value),
+        "_blank"
+    );
+
+}
+
+function resetForm(){
+
+    nama.value="";
+    phone.value="62";
+    result.value="";
+
+    nama.focus();
+
+}
+
+</script>
+
+</body>
+</html>
